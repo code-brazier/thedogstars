@@ -1,0 +1,5 @@
+build_log.txt
+bin/
+obj/
+nuget.config
+

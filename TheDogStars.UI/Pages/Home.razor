@@ -1,0 +1,131 @@
+@page "/"
+@using TheDogStars.Core
+
+<PageTitle>The Dog Stars - Flight Log</PageTitle>
+
+<div class="cinematic-header">
+    <h1 class="movie-title flicker-slow">THE DOG STARS</h1>
+    <div class="movie-subtitle">A RIDLEY SCOTT FILM // SURVIVE THE SILENCE</div>
+</div>
+
+<!-- Exposition Modal -->
+<div class="exposition-modal" style="@(ShowExpositionModal ? "display:flex" : "display:none")">
+    <div class="modal-content">
+        <h2>DECRYPTED SIGNAL LOG</h2>
+        <div class="modal-text">
+            <p><strong>YEAR 9 POST-PANDEMIC.</strong> The blood flu took almost everyone. I lost my wife. I lost my life. Now it's just me, Jasper the dog, and Bangley—a man who shoots first and doesn't bother asking questions later.</p>
+            <p>We survive. That's all we do. We guard our perimeter, we count our ammunition, and we wait for the end.</p>
+            <p>But yesterday, I heard something. A voice on the radio. It was faint, buried under the static, but it was there. It came from Grand Junction airport—way past my Cessna's point of no return.</p>
+            <p>Bangley says it's a trap. He says if I fly out there, I won't have the fuel to come back. He's probably right.</p>
+            <p>But if there's even a fraction of a chance that someone else is out there... I have to go.</p>
+        </div>
+        <button class="action-btn" @onclick="ToggleExposition">CLOSE LOG</button>
+    </div>
+</div>
+
+<div class="dashboard-grid">
+    <div class="header-panel">
+        <div>
+            <h2><span class="status-indicator"></span> CESSNA 1956 - FLIGHT LOG</h2>
+            <div class="flicker">SYS.ON - AWAITING INPUT</div>
+        </div>
+        <div>
+            <h3>RELEASE: AUG 28 2026</h3>
+        </div>
+    </div>
+
+    <!-- Radio Scanner Panel -->
+    <div class="panel">
+        <h2>UHF / VHF SCANNER</h2>
+        <div class="radio-freq">@CurrentFreq.ToString("0.0") MHz</div>
+
+        <input type="range" min="88.0" max="108.0" step="0.1"
+               @bind="CurrentFreq" @bind:event="oninput" />
+
+        <div style="margin-top: 2rem; color: var(--text-secondary);">
+            > STATUS: @TransmissionText
+            @if (Math.Abs(CurrentFreq - 104.5) < 0.05)
+            {
+                <div style="margin-top: 1rem;">
+                    <button class="action-btn" @onclick="ToggleExposition">DECRYPT TRANSMISSION</button>
+                </div>
+            }
+        </div>
+
+        <div style="margin-top: 1.5rem; padding-top: 1rem; border-top: 1px dotted var(--text-dim); font-size: 0.85rem; color: var(--text-dim);">
+            // LAST LOG ENTRY: "Swear I heard a voice crackling through the static somewhere around 104.5 yesterday. Keep listening." - Hig
+        </div>
+    </div>
+
+    <!-- Map / Flight Radius Panel -->
+    <div class="panel map-panel">
+        <h2>FLIGHT RADIUS</h2>
+        <div class="radar-container">
+            <div class="radar">
+                <div class="radar-sweep"></div>
+                <div class="radar-center"></div>
+                <!-- Safe Zone / Range -->
+                <div class="radar-range"></div>
+
+                @if (Math.Abs(CurrentFreq - 104.5) < 0.05)
+                {
+                    <div class="radar-blip active"></div>
+                }
+            </div>
+        </div>
+        <div style="text-align: center; margin-top: 1rem; opacity: 0.8; font-size: 0.9rem;">
+            POINT OF NO RETURN: 104 MILES<br/>
+            CURRENT FUEL: 40 GAL<br/>
+            <span style="color: var(--accent);" class="flicker">OUTSIDE RANGE DETECTED</span>
+        </div>
+    </div>
+
+    <!-- Manifest Panel -->
+    <div class="panel">
+        <h2>MANIFEST & LOG</h2>
+        <ul class="manifest-list">
+            <li><span>Fuel</span> <span style="color:var(--accent)">40 GAL</span></li>
+            <li><span>Rations</span> <span>12 DAYS</span></li>
+            <li><span>Ammo .223</span> <span>142 RDS</span></li>
+            <li><span>Ammo 9mm</span> <span style="color:var(--accent)">12 RDS</span></li>
+        </ul>
+        <div style="margin-top: 2rem;">
+            <h3>CREW</h3>
+            <div>> HIG <a href="https://en.wikipedia.org/wiki/Jacob_Elordi" target="_blank" style="color:var(--text-dim); text-decoration: underline; text-underline-offset: 2px;">(JACOB ELORDI)</a> - PILOT</div>
+            <div>> BANGLEY <a href="https://en.wikipedia.org/wiki/Josh_Brolin" target="_blank" style="color:var(--text-dim); text-decoration: underline; text-underline-offset: 2px;">(JOSH BROLIN)</a> - DEFENSE</div>
+            <div>> JASPER <span style="color:var(--text-dim)">(CANINE)</span> - TRACKER</div>
+        </div>
+        <div style="margin-top: 2rem; border-top: 1px dotted var(--text-dim); padding-top: 1rem;">
+            <h3>SYS WARNING</h3>
+            <div style="color: var(--accent); font-size: 0.8rem;">
+                BLOOD FLU PANDEMIC [ACTIVE]<br/>
+                GLOBAL FATALITY: 99.8%<br/>
+                PROCEED WITH EXTREME CAUTION
+            </div>
+        </div>
+    </div>
+</div>
+
+@code {
+    private double _currentFreq = 98.5;
+    private RadioScanner _scanner = new RadioScanner();
+
+    public double CurrentFreq
+    {
+        get => _currentFreq;
+        set
+        {
+            _currentFreq = value;
+            TransmissionText = _scanner.GetTransmission(value);
+        }
+    }
+
+    public string TransmissionText { get; set; } = "STATIC...";
+
+    public bool ShowExpositionModal { get; set; } = false;
+
+    public void ToggleExposition()
+    {
+        ShowExpositionModal = !ShowExpositionModal;
+    }
+}

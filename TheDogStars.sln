@@ -1,0 +1,28 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TheDogStars.UI", "TheDogStars.UI\TheDogStars.UI.csproj", "{F2B31748-FE0F-45A3-90A0-7B918725C524}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TheDogStars.Core", "TheDogStars.Core\TheDogStars.Core.csproj", "{945005C3-CD81-4503-9A46-2D08A3158DA3}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{F2B31748-FE0F-45A3-90A0-7B918725C524}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F2B31748-FE0F-45A3-90A0-7B918725C524}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F2B31748-FE0F-45A3-90A0-7B918725C524}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F2B31748-FE0F-45A3-90A0-7B918725C524}.Release|Any CPU.Build.0 = Release|Any CPU
+		{945005C3-CD81-4503-9A46-2D08A3158DA3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{945005C3-CD81-4503-9A46-2D08A3158DA3}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{945005C3-CD81-4503-9A46-2D08A3158DA3}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{945005C3-CD81-4503-9A46-2D08A3158DA3}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal
