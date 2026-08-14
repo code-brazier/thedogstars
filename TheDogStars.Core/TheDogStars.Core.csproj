@@ -1,4 +1,4 @@
-﻿<Project Sdk="Gsharp.NET.Sdk/0.3.378">
+﻿<Project Sdk="Gsharp.NET.Sdk/0.3.633">
     <PropertyGroup>
     	<TargetFramework>net10.0</TargetFramework>
      	<OutputType>Library</OutputType>

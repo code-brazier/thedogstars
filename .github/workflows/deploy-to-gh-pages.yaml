@@ -27,6 +27,9 @@ jobs:
       - name: Publish the Blazor App
         run: dotnet publish TheDogStars.UI/TheDogStars.UI.csproj -c Release -o release --nologo
 
+      - name: Change base href in index.html
+        run: sed -i 's/<base href="\/" \/>/<base href="\/thedogstars\/" \/>/g' release/wwwroot/index.html
+
       # GitHub Pages ignores folders with underscores (like _framework) unless we add a .nojekyll file
       - name: Add .nojekyll file
         run: touch release/wwwroot/.nojekyll
