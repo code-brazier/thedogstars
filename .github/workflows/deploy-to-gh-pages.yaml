@@ -1,0 +1,47 @@
+name: Deploy to GitHub Pages
+
+# Run workflow on every push to the main branch
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  deploy-to-github-pages:
+    runs-on: ubuntu-latest
+
+    # Grant GITHUB_TOKEN the permissions required to make a Pages deployment
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x' # Matches the net10.0 target in your csproj
+
+      - name: Publish the Blazor App
+        run: dotnet publish TheDogStars.UI/TheDogStars.UI.csproj -c Release -o release --nologo
+
+      # GitHub Pages ignores folders with underscores (like _framework) unless we add a .nojekyll file
+      - name: Add .nojekyll file
+        run: touch release/wwwroot/.nojekyll
+
+      # (Optional) Copy index.html to 404.html to support SPA routing
+      - name: Copy index.html to 404.html
+        run: cp release/wwwroot/index.html release/wwwroot/404.html
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v4
+
+      - name: Upload Artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: 'release/wwwroot'
+
+      - name: Deploy to GitHub Pages
+        uses: actions/deploy-pages@v4
